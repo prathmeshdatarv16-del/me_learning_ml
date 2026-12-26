@@ -12,7 +12,7 @@ Most of these notebooks are practice experiments. I use them to understand how a
 | [Feature extraction on anime data](feature_extraction_anime_data.ipynb) | Extracting structured information such as episode counts and dates from text |
 | [Titanic classification](titanic_for_logistic_regrression.ipynb) | Logistic regression, KNN, Naive Bayes, decision trees, SVM, confusion matrices and cross-validation |
 | [Heart disease prediction](heart_prediction.ipynb) | Data cleaning, handling invalid values, encoding, scaling, comparing classifiers and saving models |
-| [Basic ML and ensembles](basic_ml.ipynb) | Stacking logistic regression, SVM and decision trees; random forest |
+| [Basic ML and ensembles](basic_ml.ipynb) | Stacking logistic regression, SVM and decision trees; random forest, AdaBoost, gradient boosting and XGBoost |
 | [Hyperparameter tuning on Iris](iris_grid_srch_cv.ipynb) | SVM, GridSearchCV and RandomizedSearchCV |
 | [NLP on emotion data](nlp_emotions_dataset.ipynb) | Text cleaning, bag of words, TF-IDF, Multinomial Naive Bayes and logistic regression |
 | [Artificial neural network](ANN_pjt.ipynb) | Iris classification using a perceptron and a multi-layer ANN, activation functions and training curves |
@@ -48,26 +48,26 @@ cd me_learning_ml
 Install the libraries used across the notebooks:
 
 ```bash
-pip install jupyter numpy pandas matplotlib seaborn scikit-learn scipy xgboost joblib nltk tensorflow keras
+pip install -r requirements.txt
 ```
 
-Open the notebooks in Jupyter or upload them to Google Colab. The Iris and Titanic notebooks that use `seaborn.load_dataset()` may need internet access on the first run.
+Use Python 3.11 or 3.12 for the widest TensorFlow compatibility. Open the notebooks in Jupyter or Google Colab from the repository root. Titanic uses seaborn's online dataset on the first run.
 
 ### Datasets
 
-Some notebooks load local datasets that are not included in this repository. Obtain the appropriate dataset separately and place it in the notebook's working directory using the expected filename.
+Most local datasets are included, with sources documented in [DATASETS.md](DATASETS.md). MNIST is downloaded by Keras when the original CSVs are absent, rather than committing a roughly 110 MB training file.
 
 | Notebook | Expected file(s) |
 | --- | --- |
-| Insurance EDA | `insurance.csv` |
-| Anime feature extraction | `anime.csv` |
-| Heart disease prediction | `heart.csv` |
-| NLP emotion classification | `train.txt` (semicolon-separated text and emotion labels) |
-| Iris ANN | `Iris.csv` |
-| MNIST CNN | `mnist_train.csv`, `mnist_test.csv` |
+| Insurance EDA | `insurance.csv` (included) |
+| Anime feature extraction | `anime.csv` (included) |
+| Heart disease prediction | `heart.csv` (included) |
+| NLP emotion classification | `train.txt`, or the included compressed dataset parts (automatically reconstructed) |
+| Iris ANN and classical ML | `Iris.csv` (included) |
+| MNIST CNN | Original CSVs if available; otherwise the standard Keras MNIST download |
 
 ## What's next
 
-This is an ongoing learning repository. Some notebooks are still work in progress and may require small corrections before running end to end. My next steps are to improve reproducibility, keep training and test data separate during preprocessing and validation, and explore more deep learning architectures through practical projects.
+This is an ongoing learning repository. The notebooks are experiments, not production systems. I have corrected preprocessing and validation leakage in several exercises and added a separate validation split for ANN and CNN experiments. My next steps are to explore more deep learning architectures and improve evaluation through practical projects.
 
 I plan to keep adding my experiments as I learn more about machine learning, deep learning and generative AI.
